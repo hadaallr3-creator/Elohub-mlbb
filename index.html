@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELOHUB MLBB</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><div class="brand">ELO<span>HUB</span> <small>MLBB</small></div><div id="userTag" class="muted">GUEST MATCHMAKING</div></header>
+<nav>
+<button class="tab active" data-tab="home">Нүүр</button>
+<button class="tab" data-tab="rank">Leaderboard</button>
+<button class="tab" data-tab="matches">Миний match</button>
+<button class="tab" data-tab="admin">Admin</button>
+</nav>
+<main>
+<section id="home" class="view">
+ <div class="hero panel"><div class="eyebrow">MOBILE LEGENDS · COMPETITIVE 5V5</div><h1>Find your <span>battle.</span></h1><p>10 тоглогч. ELO тэнцвэртэй баг. Нэг ялалт чиний рейтингыг өөрчилнө.</p></div>
+ <div id="loginPanel" class="panel">
+  <h2>Тоглогчоор нэвтрэх</h2><p class="muted">Guest бүртгэл — nickname болон MLBB Game ID ашиглана.</p>
+  <form id="loginForm"><input id="nickname" placeholder="Nickname (2-20 тэмдэгт)" maxlength="20" required>
+  <input id="gameId" placeholder="MLBB Game ID (зөвхөн тоо)" inputmode="numeric" required>
+  <select id="role"><option>EXP</option><option>Gold</option><option>Mid</option><option>Jungle</option><option>Roam</option></select>
+  <button class="primary">Нэвтрэх / Бүртгүүлэх</button></form>
+ </div>
+ <div id="playerPanel" class="panel hidden">
+  <div class="row spread"><div><div class="eyebrow">WELCOME BACK</div><h2 id="hello"></h2><div id="profileMeta" class="muted"></div></div><button id="logout" class="secondary smallBtn">Гарах</button></div>
+  <div class="stats"><div><small>ELO</small><strong id="myElo">1000</strong></div><div><small>WIN</small><strong id="myWins">0</strong></div><div><small>LOSS</small><strong id="myLosses">0</strong></div></div>
+  <div class="queueBox"><div class="row spread"><h2>⚔ Matchmaking</h2><span class="pill">BALANCED 5V5</span></div>
+   <p class="muted">10 тоглогч цуглахад ELO-гийн нийлбэрийг ойролцоо байлгаж хоёр баг үүсгэнэ.</p>
+   <div class="queueCount"><strong id="queueCount">0</strong><span>/ 10 тоглогч дараалалд</span></div>
+   <div class="progress"><i id="queueProgress"></i></div>
+   <button id="joinQueue" class="primary">FIND MATCH</button><button id="leaveQueue" class="secondary hidden">Дарааллаас гарах</button>
+   <p id="queueMessage" class="muted"></p>
+  </div>
+  <div id="currentMatch"></div>
+ </div>
+</section>
+<section id="rank" class="view hidden"><div class="panel"><div class="row spread"><h2>🏆 Top 100 Players</h2><button id="refreshRank" class="secondary smallBtn">Шинэчлэх</button></div><div id="leaderboard"></div></div></section>
+<section id="matches" class="view hidden"><div class="panel"><h2>Match history</h2><div id="myMatches" class="muted">Нэвтэрсний дараа match history харагдана.</div></div></section>
+<section id="admin" class="view hidden"><div class="panel"><div class="eyebrow">CONTROL CENTER</div><h2>Admin panel</h2><p class="muted">Admin key-гээ оруулаад match үр дүнг баталгаажуулна.</p><input id="adminKey" type="password" placeholder="ADMIN_KEY"><button id="adminLoad" class="primary">Admin нээх</button><div id="adminStats"></div><div id="pendingMatches"></div></div></section>
+</main>
+<div id="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
